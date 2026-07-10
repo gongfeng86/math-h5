@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>数学公式宝典</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header id="main-header">
+            <div class="header-left">
+                <button id="btn-back" class="header-btn" style="display:none;" onclick="goBack()">←</button>
+                <h1 id="header-title">数学公式宝典</h1>
+            </div>
+            <div class="header-right">
+                <button class="header-btn" onclick="toggleSearch()">🔍</button>
+                <button class="header-btn" onclick="showFavorites()">⭐</button>
+            </div>
+        </header>
+
+        <!-- Search Bar -->
+        <div id="search-bar" class="search-bar" style="display:none;">
+            <input type="text" id="search-input" placeholder="搜索公式、概念..." oninput="handleSearch(this.value)" autocomplete="off">
+            <button onclick="closeSearch()">✕</button>
+        </div>
+
+        <!-- Page Container -->
+        <main id="page-container">
+            <!-- Grade Selection Page -->
+            <div id="page-grades" class="page active">
+                <div class="page-subtitle">选择年级，开始学习吧！</div>
+                <div class="grade-grid" id="grade-grid"></div>
+            </div>
+
+            <!-- Chapter List Page -->
+            <div id="page-chapters" class="page">
+                <div class="chapters-container" id="chapters-container"></div>
+            </div>
+
+            <!-- Formula Detail Page -->
+            <div id="page-formula" class="page">
+                <div class="formula-detail" id="formula-detail"></div>
+            </div>
+
+            <!-- Favorites Page -->
+            <div id="page-favorites" class="page">
+                <div class="favorites-header">
+                    <h2>我的收藏</h2>
+                    <button class="btn-small" onclick="clearFavorites()">清空</button>
+                </div>
+                <div id="favorites-list"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/qa.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
